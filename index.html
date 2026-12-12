@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EZ Sign Launcher</title><style>body{font:18px system-ui,sans-serif;max-width:32rem;margin:12vh auto;padding:24px;text-align:center}a{display:inline-block;padding:16px;background:#222;color:white;border-radius:12px;text-decoration:none}a[hidden]{display:none}</style></head><body><h1>EZ Sign Launcher</h1><p id="status">Preparing your sign…</p><a id="launch" hidden>Open Save EZ Sign</a><script>
+const id=new URLSearchParams(location.search).get('id');
+const statusEl=document.getElementById('status'), launch=document.getElementById('launch');
+if(id && /^[A-Za-z0-9_-]{1,200}$/.test(id)){
+ const url='https://drive.google.com/uc?export=download&id='+id;
+ const shortcut='shortcuts://run-shortcut?name=Save%20EZ%20Sign&input=text&text='+encodeURIComponent(url);
+ launch.href=shortcut;launch.hidden=false;
+ statusEl.textContent='If Shortcuts does not open automatically, tap below.';
+ location.href=shortcut;
+}else{statusEl.textContent='No valid sign ID supplied.';}
+</script></body></html>
